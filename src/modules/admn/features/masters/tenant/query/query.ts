@@ -55,7 +55,7 @@ export async function byActiveTenants() {
   };
   const sort: SchemaSortDocument<TenantSchemaType> = { name: 1 };
 
-  const query = Tenant.find(filter).lean();
+  const query = Tenant.find(filter).lean<TenantSchemaType[]>();
   query.projection(projection);
   query.sort(sort);
   const doc = await query.exec();
