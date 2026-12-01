@@ -9,7 +9,5 @@
 import { redirect } from 'next/navigation';
 
 export default function Dashboard() {
-  redirect('/admn/tenant/add');
-
   return 'Dashboard';
 }

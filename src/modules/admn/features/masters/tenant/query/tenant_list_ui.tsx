@@ -2,7 +2,7 @@
 import { Typography } from '@mui/material';
 import TenantService from './service';
 import { Box } from '@mui/material';
-import type { GridColDef } from '@mui/x-data-grid';
+import type { GridColDef, GridRowId } from '@mui/x-data-grid';
 import { DataGrid } from '@mui/x-data-grid';
 import MastersWorkspace from '../../masters-workspace';
 import { useState } from 'react';
@@ -14,7 +14,8 @@ export default function TenantListUI({
 }: {
   data: CacheTimeStampedType<TenantSchemaType[]>;
 }) {
-  const [id, SetId] = useState();
+  // console.log(`TenantListUI : renders`);
+  const [id, setId] = useState<GridRowId>();
 
   const columns: GridColDef<TenantSchemaType>[] = [
     { field: 'id', headerName: 'Id' },
@@ -40,7 +41,7 @@ export default function TenantListUI({
     },
   ];
   return (
-    <MastersWorkspace>
+    <MastersWorkspace entityId={id}>
       <Typography variant="h3">Tenant Workspace</Typography>
       <Typography variant="caption" color="primary">
         List cached on {data.cacheTimestamp}
@@ -49,11 +50,11 @@ export default function TenantListUI({
         <DataGrid
           rows={data.data}
           columns={columns}
-          // checkboxSelection
-          // disableMultipleRowSelection
-          // getRowId={(row) => row.code}
-          onRowSelectionModelChange={(row) =>
-            console.log(`row.ids ${{ a: 1 }}`)
+          checkboxSelection
+          disableMultipleRowSelection
+          // getRowId={(row) => row.id}
+          onRowSelectionModelChange={({ ids }) =>
+            setId(ids.values().next().value)
           }
         />
       </Box>

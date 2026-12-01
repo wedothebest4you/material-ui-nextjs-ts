@@ -2,16 +2,18 @@ import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Visibility from '@mui/icons-material/Visibility';
+import type { GridRowId } from '@mui/x-data-grid';
 
 import Box from '@mui/material/Box';
 import { FabWithEntityRoute } from '@/shared/client';
-import { EntityContextLabel } from '@/shared/client/index';
 import { Suspense } from 'react';
 
 export default function MastersWorkspace({
   children,
+  entityId,
 }: {
   children: React.ReactNode;
+  entityId: GridRowId | undefined;
 }) {
   return (
     <Box
@@ -31,22 +33,23 @@ export default function MastersWorkspace({
         }}
       >
         <Suspense fallback={<div>Loading command buttons...</div>}>
-          <FabWithEntityRoute action="add">
+          <FabWithEntityRoute action="add" entityId={undefined}>
             <AddIcon />
           </FabWithEntityRoute>
-          <FabWithEntityRoute action="view" entityId="x">
+          <FabWithEntityRoute action="view" entityId={entityId}>
             <Visibility />
           </FabWithEntityRoute>
-          <FabWithEntityRoute action="edit" entityId="x">
+          <FabWithEntityRoute action="edit" entityId={entityId}>
             <EditIcon />
           </FabWithEntityRoute>
-          <FabWithEntityRoute action="delete" entityId="x">
+          <FabWithEntityRoute action="delete" entityId={entityId}>
             <DeleteIcon />
           </FabWithEntityRoute>
         </Suspense>
       </Box>
-      <Suspense fallback={<div>Loading Context label...</div>}></Suspense>
-      {children}
+      <Suspense fallback={<div>Loading Context label...</div>}>
+        {children}
+      </Suspense>
     </Box>
   );
 }

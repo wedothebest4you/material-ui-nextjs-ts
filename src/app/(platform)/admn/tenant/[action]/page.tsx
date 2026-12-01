@@ -1,1 +1,1 @@
-export { TenantForm as default } from '@/admn/index';
+export { TenantForm as default } from '@/src/modules/admn/index';

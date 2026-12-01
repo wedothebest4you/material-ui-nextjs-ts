@@ -2,6 +2,7 @@ import { Typography } from '@mui/material';
 import TenantService from './service';
 import { Box } from '@mui/material';
 import TenantListUI from './tenant_list_ui';
+
 export default async function TenantList({
   searchParams,
 }: {

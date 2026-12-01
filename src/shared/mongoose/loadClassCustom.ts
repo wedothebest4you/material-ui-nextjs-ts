@@ -71,6 +71,10 @@ export default function loadClassCustom(
       // console.log(schema.path(pathName));
       // console.log('load class - test 8');
       // delete prototype[methodName];
+    } else if (methodName.startsWith('by')) {
+      (schema.query as any)[methodName] = prototype[methodName];
+      // console.log('tenant query added');
+      // (schema.query as Record<string, any>)[methodName] = prototype[methodName];
     } else {
       // Standard methods are registered cleanly as native instance methods
       schema.method(methodName, prototype[methodName]);

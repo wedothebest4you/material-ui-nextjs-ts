@@ -1,3 +1,5 @@
+import type { GridRowId } from '@mui/x-data-grid';
+
 type FabWithEntityRouteProps =
   | {
       action: 'add';
@@ -6,7 +8,7 @@ type FabWithEntityRouteProps =
     }
   | {
       action: 'edit' | 'delete' | 'view';
-      entityId: string;
+      entityId: GridRowId | undefined;
       children: React.ReactNode;
     };
 
