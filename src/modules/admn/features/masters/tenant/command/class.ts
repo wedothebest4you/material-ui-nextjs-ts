@@ -14,6 +14,7 @@ import TENANT, { plan } from '../schema';
 import Tenant from './model';
 import { TenantSchemaType } from './mg_schema';
 import { TenantDTO } from './zod_schema';
+import { MongooseError } from 'mongoose';
 
 type TenantModel = typeof Tenant;
 
@@ -44,9 +45,9 @@ export class TenantClass extends CommandBase {
     isValid: boolean;
     message?: string;
   }> {
-    console.log('name validator runs.');
+    // console.log('name validator runs.');
     // If the name hasn't been changed, skip the DB query entirely for performance
-    if (!this.isNew && !this.isModified('name')) {
+    if (!this.isModified('name')) {
       return {
         isValid: true,
       };
@@ -86,7 +87,7 @@ export class TenantClass extends CommandBase {
     isValid: boolean;
     message?: string;
   }> {
-    if (!this.isNew && !this.isModified('code')) {
+    if (!this.isModified('code')) {
       return {
         isValid: true,
       };
@@ -132,7 +133,7 @@ export class TenantClass extends CommandBase {
     if (!tenant.id) {
       return await this.createTenant(tenant);
     } else {
-      return await this.updateTenant(tenant);
+      return await this.updateTenant(tenant.id, tenant);
     }
   }
 
@@ -142,29 +143,27 @@ export class TenantClass extends CommandBase {
     return await doc.saveTenant();
   }
 
-  static async updateTenant(this: TenantModel, tenant: TenantDTO) {
+  static async updateTenant(this: TenantModel, id: string, tenant: TenantDTO) {
     const doc = await Tenant.find()
-      .byTenantId(tenant.id)
-      .byNotFound(`tenandtId = ${tenant.id}`);
+      .byTenantId(id)
+      .byNotFound(`tenantId = ${id}`)
+      .exec();
     doc.loadDTO(tenant);
     return await doc.saveTenant();
   }
 
   byTenantId(this: TenantQueryWithHelpersFind, id: string) {
-    const doc = this.findById({ id });
-    return doc;
+    return this.findById(id);
   }
 
-  async byNotFound(this: TenantQueryWithHelpersFindOne, queryName: string) {
-    const doc = await this.exec();
-    if (!doc) {
-      throw TenantClass.customError.createCustomError(
+  byNotFound(this: TenantQueryWithHelpersFindOne, queryName: string) {
+    return this.orFail(
+      TenantClass.customError.createCustomError(
         500,
         'Retrieval failed',
         `Retrieval failed for the query : ${queryName}`,
-      );
-    }
-    return doc;
+      ),
+    );
   }
 
   loadDTO(this: TenantDocument, dto: TenantDTO) {

@@ -55,3 +55,4 @@ export type TenantSchemaType = Omit<
 > & {
   userLimit: (typeof TENANT.userLimit.enum.value)[number];
 };
+// 1

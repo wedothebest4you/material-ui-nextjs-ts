@@ -23,11 +23,22 @@ export default function TenantFormUI({
 }: {
   action: string;
   entityId: string;
-  data: any;
+  data: TenantDTO;
 }) {
-  const formDefaults = {
-    status: TENANT.status.enum.value[0],
-  };
+  const formDefaults =
+    action === 'add'
+      ? {
+          status: TENANT.status.enum.value[0],
+        }
+      : {
+          id: entityId,
+          name: data.name,
+          code: data.code,
+          plan: data.plan,
+          status: data.status,
+          userLimit: data.userLimit,
+        };
+
   const [state, dispacthAction, isPending] = useActionState(
     tenatReducerAction,
     { status: 'idle' },

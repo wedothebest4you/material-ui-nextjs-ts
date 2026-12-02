@@ -8,6 +8,19 @@ type Cached = {
 
 let cached: Cached = { conn: null };
 
+// mongoose.plugin((schema) => {
+//   schema.post(
+//     /^(save|find)/,
+//     function (error: any, doc: any, next: (error?: Error) => void) {
+//       if (error) {
+//         console.log('error handler');
+//         return next(error);
+//       }
+//       next();
+//     },
+//   );
+// });
+
 export default async function connectDB() {
   if (cached.conn) return cached.conn;
   // dbName key has been used to make the connection params

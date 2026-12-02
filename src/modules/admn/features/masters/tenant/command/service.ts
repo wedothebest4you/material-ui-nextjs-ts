@@ -96,19 +96,25 @@ export default class TenantService {
           message: `${err.message}`,
         };
       }
-      throw err;
-      // if (err instanceof Error) {
-      //   return {
-      //     status: 'error',
-      //     kind: 'JavaScript Error',
-      //     message: `${err}`,
-      //   };
-      // }
-      // return {
-      //   status: 'error',
-      //   kind: 'Unknown Error',
-      //   message: `Some unknown error occured : ${JSON.stringify(err)}`,
-      // };
+      if (err instanceof mongoose.Error.DocumentNotFoundError) {
+        return {
+          status: 'error',
+          kind: err.name,
+          message: err.message,
+        };
+      }
+      if (err instanceof Error) {
+        return {
+          status: 'error',
+          kind: 'JavaScript Error',
+          message: `${err}`,
+        };
+      }
+      return {
+        status: 'error',
+        kind: 'Unknown Error',
+        message: `Some unknown error occured : ${JSON.stringify(err)}`,
+      };
     }
   }
 }
