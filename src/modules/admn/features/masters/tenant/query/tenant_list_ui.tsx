@@ -1,6 +1,5 @@
 'use client';
 import { Typography } from '@mui/material';
-import TenantService from './service';
 import { Box } from '@mui/material';
 import type { GridColDef, GridRowId } from '@mui/x-data-grid';
 import { DataGrid } from '@mui/x-data-grid';

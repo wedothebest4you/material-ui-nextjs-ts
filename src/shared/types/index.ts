@@ -128,6 +128,21 @@ export type ActionState<T extends string = never> =
       fieldErrors: Partial<Record<T, string>>;
     };
 
+export type CrudActions = 'add' | 'edit' | 'view' | 'delete';
+
+export type CrudActionsNoAdd = 'edit' | 'view' | 'delete';
+
+export type CrudFormUIParams<T> =
+  | {
+      action: 'add';
+      entityId?: undefined;
+      data?: undefined;
+    }
+  | {
+      action: 'view' | 'edit' | 'delete';
+      entityId: string;
+      data: T;
+    };
 // export type ActionState<T extends string> =
 //   | { status: 'idle' }
 //   | { status: 'success',  }

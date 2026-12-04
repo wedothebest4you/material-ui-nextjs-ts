@@ -27,7 +27,7 @@ export const platformAdmnModule: ModuleDefinition = {
       kind: 'route',
       description: 'Tenant',
       routePath: '/admn/tenant',
-      component: () => import('../features/masters/tenant/tenant-form'),
+      component: () => import('../features/masters/tenant/command/tenant-form'),
     },
   },
 };

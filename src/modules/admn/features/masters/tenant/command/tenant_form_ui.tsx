@@ -1,8 +1,8 @@
 'use client';
 
 import { Stack, Typography, TextField, MenuItem } from '@mui/material';
-import ServerActionSubmit from '../master-form-header';
-import tenatReducerAction from './command/action';
+import ServerActionSubmit from '../../master-form-header';
+import tenatReducerAction from './action';
 import { startTransition, useActionState, useEffect, useMemo } from 'react';
 import {
   useForm,
@@ -11,20 +11,17 @@ import {
   FieldErrors,
 } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { TenantDTO, tenantDTO, TenantKeys } from './command/zod_schema';
-import TENANT, { plan, planEnumLabels } from './schema';
-import StdTextField from './controlled_std_text_field';
-import StdTextFieldSelect from './controlled_std_text_field_select';
+import { TenantDTO, tenantDTO, TenantKeys } from './zod_schema';
+import TENANT, { plan, planEnumLabels } from '../schema';
+import StdTextField from '../controlled_std_text_field';
+import StdTextFieldSelect from '../controlled_std_text_field_select';
+import { CrudFormUIParams } from '@/src/shared';
 
 export default function TenantFormUI({
   action,
   entityId,
   data,
-}: {
-  action: string;
-  entityId: string;
-  data: TenantDTO;
-}) {
+}: CrudFormUIParams<TenantDTO>) {
   const formDefaults =
     action === 'add'
       ? {
@@ -35,7 +32,8 @@ export default function TenantFormUI({
           name: data.name,
           code: data.code,
           plan: data.plan,
-          status: data.status,
+          status:
+            action === 'delete' ? TENANT.status.enum.value[1] : data.status,
           userLimit: data.userLimit,
         };
 
@@ -149,6 +147,7 @@ export default function TenantFormUI({
             label={TENANT.status.label}
             options={TENANT.status.enum.value}
             required
+            disabled
             // defaultValue="Active"
           ></StdTextFieldSelect>
         </Stack>

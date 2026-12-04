@@ -17,7 +17,11 @@ export { default as QueryBase } from './mongoose/query-base-class';
 
 export { default as loadClassCustom } from './mongoose/loadClassCustom';
 export type { ActionState as ActionState } from './types/index';
-
+export type {
+  CrudActions,
+  CrudActionsNoAdd,
+  CrudFormUIParams,
+} from '@/shared/types';
 export type { ModuleDefinition as ModuleDefinition } from './types/index';
 export type { RouteNode as RouteNode } from './types/index';
 

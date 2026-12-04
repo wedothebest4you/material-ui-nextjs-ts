@@ -15,6 +15,7 @@ import Tenant from './model';
 import { TenantSchemaType } from './mg_schema';
 import { TenantDTO } from './zod_schema';
 import { MongooseError } from 'mongoose';
+import { connection } from 'next/server';
 
 type TenantModel = typeof Tenant;
 
@@ -144,26 +145,29 @@ export class TenantClass extends CommandBase {
   }
 
   static async updateTenant(this: TenantModel, id: string, tenant: TenantDTO) {
-    const doc = await Tenant.find()
-      .byTenantId(id)
-      .byNotFound(`tenantId = ${id}`)
-      .exec();
+    const doc = await this.find().byTenantId(id);
     doc.loadDTO(tenant);
     return await doc.saveTenant();
   }
 
+  static async getTenant(this: TenantModel, id: string) {
+    await connection();
+    return this.find().byTenantId(id);
+  }
+
   byTenantId(this: TenantQueryWithHelpersFind, id: string) {
-    return this.findById(id);
+    return this.findById(id).byNotFound(`tenantId = ${id}`).exec();
   }
 
   byNotFound(this: TenantQueryWithHelpersFindOne, queryName: string) {
-    return this.orFail(
-      TenantClass.customError.createCustomError(
-        500,
-        'Retrieval failed',
-        `Retrieval failed for the query : ${queryName}`,
-      ),
-    );
+    return this.orFail(Error(`Retrieval failed for the query : ${queryName}`));
+    // return this.orFail(
+    //   TenantClass.customError.createCustomError(
+    //     500,
+    //     'Retrieval failed',
+    //     `Retrieval failed for the query : ${queryName}`,
+    //   ),
+    //);
   }
 
   loadDTO(this: TenantDocument, dto: TenantDTO) {

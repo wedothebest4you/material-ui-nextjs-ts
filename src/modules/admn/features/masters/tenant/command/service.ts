@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 import TENANT from '../schema';
 import { MongoServerError } from 'mongodb';
 import { updateTag } from 'next/cache';
+import { notFound } from 'next/navigation';
 
 // console.log('mongoose version', mongoose.version);
 // import ServiceBase from '@/src/shared/mongoose/service-base-class';
@@ -116,5 +117,9 @@ export default class TenantService {
         message: `Some unknown error occured : ${JSON.stringify(err)}`,
       };
     }
+  }
+  static async getTenant(id: string) {
+    const doc = await Tenant.getTenant(id);
+    return doc;
   }
 }
