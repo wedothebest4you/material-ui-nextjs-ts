@@ -63,6 +63,17 @@ const fluidTheme = createTheme({
 
     // Captions & Metadata: Kept static to respect minimal visual rendering limits
   },
+  components: {
+    MuiInput: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          '&.Mui-readOnly': {
+            backgroundColor: theme.palette.action.hover,
+          },
+        }),
+      },
+    },
+  },
   // components: {
   //   MuiBadge: {
   //     styleOverrides: {

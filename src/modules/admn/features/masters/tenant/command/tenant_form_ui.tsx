@@ -85,8 +85,8 @@ export default function TenantFormUI({
         onSubmit={methods.handleSubmit(onSubmit)}
       >
         <Stack direction="row" spacing={3} sx={{ ml: 4 }}>
-          <Typography variant="h2">{action} Tenant</Typography>
-          <ServerActionSubmit />
+          <Typography variant="h4">{action} Tenant</Typography>
+          {<ServerActionSubmit action={action} />}
         </Stack>
         <Stack spacing={3} sx={{ mt: 3, ml: 5 }}>
           {state.status === 'error' && state.kind && (
@@ -110,12 +110,14 @@ export default function TenantFormUI({
             label={TENANT.name.label}
             helperText={TENANT.name.helpText}
             required
+            action={action}
           />
           <StdTextField
             name="code"
             label={TENANT.code.label}
             helperText={TENANT.name.helpText}
             required
+            action={action}
           />
           <StdTextFieldSelect
             name="plan"
@@ -125,6 +127,7 @@ export default function TenantFormUI({
               labels: planEnumLabels,
             }}
             required
+            action={action}
             onChange={(event) => {
               const index = plan.findIndex(
                 (i) => i.value === event.target.value,
@@ -141,6 +144,7 @@ export default function TenantFormUI({
             label={TENANT.userLimit.label}
             disabled
             required
+            action={action}
           />
           <StdTextFieldSelect
             name="status"

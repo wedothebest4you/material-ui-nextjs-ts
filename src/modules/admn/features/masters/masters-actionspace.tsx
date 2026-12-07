@@ -1,7 +1,4 @@
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
-import SaveIcon from '@mui/icons-material/Save';
 import { FabBackButton } from '@/src/shared/client';
-
 import Box from '@mui/material/Box';
 
 export default function MastersWorkspace({

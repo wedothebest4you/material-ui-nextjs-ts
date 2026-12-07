@@ -4,6 +4,7 @@ import MenuItem from '@mui/material/MenuItem';
 import { IsStringReadArray, IsSelectOptionsRecord } from '@/src/shared/client';
 import { ListSubheader, Typography } from '@mui/material';
 import { unknown } from 'zod';
+import { CrudActions } from '@/src/shared';
 
 type Records = Readonly<{
   data: ReadonlyArray<
@@ -15,6 +16,7 @@ type Records = Readonly<{
 interface Props extends StandardTextFieldProps {
   name: string;
   options: readonly string[] | Records;
+  action?: CrudActions;
 }
 
 export default function ControlledStdTextFieldSelect(props: Props) {
@@ -24,6 +26,7 @@ export default function ControlledStdTextFieldSelect(props: Props) {
     helperText,
     onChange: customOnChange,
     options,
+    action,
     ...rest
   } = props;
   const { control } = useFormContext();
@@ -102,6 +105,9 @@ export default function ControlledStdTextFieldSelect(props: Props) {
             slotProps={{
               select: {
                 renderValue: (v) => v as string,
+              },
+              input: {
+                readOnly: action === 'view' || action === 'delete',
               },
             }}
             {...rest}

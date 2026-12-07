@@ -18,14 +18,13 @@ async function Page({ params }: TenantFormPage) {
     action: CrudActions;
     id: string;
   };
-  const rand = Math.random();
-  let child;
+  let addForm, otherForm;
   if (action === 'add') {
-    child = <TenantFormUI key={rand} action={action} />;
+    addForm = <TenantFormUI action={action} />;
   } else {
     const doc = await TenantService.getTenant(id);
 
-    child = (
+    otherForm = (
       <TenantFormUI
         key={doc.id}
         action={action}
@@ -41,5 +40,11 @@ async function Page({ params }: TenantFormPage) {
       />
     );
   }
-  return <MastersActionspace>{child}</MastersActionspace>;
+
+  return (
+    <MastersActionspace>
+      {action === 'add' && addForm}
+      {action !== 'add' && otherForm}
+    </MastersActionspace>
+  );
 }

@@ -17,7 +17,7 @@ export default function TenantListUI({
   const [id, setId] = useState<GridRowId>();
 
   const columns: GridColDef<TenantSchemaType>[] = [
-    { field: 'id', headerName: 'Id' },
+    // { field: 'id', headerName: 'Id' },
     {
       field: 'name',
       headerName: 'Name',
@@ -41,7 +41,7 @@ export default function TenantListUI({
   ];
   return (
     <MastersWorkspace entityId={id}>
-      <Typography variant="h3">Tenant Workspace</Typography>
+      <Typography variant="h4">Tenant Workspace</Typography>
       <Typography variant="caption" color="primary">
         List cached on {data.cacheTimestamp}
       </Typography>
