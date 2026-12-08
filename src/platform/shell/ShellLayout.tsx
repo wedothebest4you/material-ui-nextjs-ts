@@ -208,7 +208,7 @@ export default function ShellLayout({
       </AppBar>
 
       <PermanentDrawer drawerContent={<NavDrawerContent />} />
-      <Box>
+      <Box sx={{ width: '100vw', height: '100vh' }}>
         <Toolbar />
         {children}
       </Box>

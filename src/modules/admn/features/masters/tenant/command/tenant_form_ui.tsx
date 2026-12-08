@@ -1,7 +1,14 @@
 'use client';
 
-import { Stack, Typography, TextField, MenuItem } from '@mui/material';
+import {
+  Stack,
+  Typography,
+  TextField,
+  MenuItem,
+  Container,
+} from '@mui/material';
 import ServerActionSubmit from '../../master-form-header';
+import { FabBackButton } from '@/src/shared/client';
 import tenatReducerAction from './action';
 import { startTransition, useActionState, useEffect, useMemo } from 'react';
 import {
@@ -53,7 +60,7 @@ export default function TenantFormUI({
 
   const methods = useForm<TenantDTO>({
     defaultValues: formDefaults,
-    resolver: zodResolver(tenantDTO),
+    // resolver: zodResolver(tenantDTO),
     mode: 'onBlur',
     shouldFocusError: true,
     errors: serverErrors,
@@ -79,83 +86,88 @@ export default function TenantFormUI({
 
   return (
     <FormProvider {...methods}>
-      <form
-        onInput={clearSavedMessage}
-        noValidate
-        onSubmit={methods.handleSubmit(onSubmit)}
-      >
-        <Stack direction="row" spacing={3} sx={{ ml: 4 }}>
-          <Typography variant="h4">{action} Tenant</Typography>
-          {<ServerActionSubmit action={action} />}
-        </Stack>
-        <Stack spacing={3} sx={{ mt: 3, ml: 5 }}>
-          {state.status === 'error' && state.kind && (
-            <>
-              <Typography variant="subtitle1" color="error">
-                {state.kind}
-              </Typography>
-              <Typography variant="subtitle2" color="error">
+      <Container maxWidth="sm">
+        <form
+          onInput={clearSavedMessage}
+          noValidate
+          onSubmit={methods.handleSubmit(onSubmit)}
+        >
+          <Stack direction="row" sx={{ justifyContent: 'center' }}>
+            <Typography variant="h4">{action} Tenant</Typography>
+          </Stack>
+          <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
+            <FabBackButton />
+            <ServerActionSubmit action={action} />
+          </Stack>
+          <Stack spacing={1}>
+            {state.status === 'error' && state.kind && (
+              <>
+                <Typography variant="subtitle1" color="error">
+                  {state.kind}
+                </Typography>
+                <Typography variant="subtitle2" color="error">
+                  {state.message}
+                </Typography>
+              </>
+            )}
+            {state.status !== 'error' && state.message && (
+              <Typography variant="subtitle1" color="primary">
                 {state.message}
               </Typography>
-            </>
-          )}
-          {state.status !== 'error' && state.message && (
-            <Typography variant="subtitle1" color="primary">
-              {state.message}
-            </Typography>
-          )}
+            )}
 
-          <StdTextField
-            name="name"
-            label={TENANT.name.label}
-            helperText={TENANT.name.helpText}
-            required
-            action={action}
-          />
-          <StdTextField
-            name="code"
-            label={TENANT.code.label}
-            helperText={TENANT.name.helpText}
-            required
-            action={action}
-          />
-          <StdTextFieldSelect
-            name="plan"
-            label={TENANT.plan.label}
-            options={{
-              data: plan,
-              labels: planEnumLabels,
-            }}
-            required
-            action={action}
-            onChange={(event) => {
-              const index = plan.findIndex(
-                (i) => i.value === event.target.value,
-              );
-              // methods.setValue('userLimit', TENANT.userLimit.enum.value[index]);
-              methods.setValue('userLimit', plan[index].userLimit, {
-                shouldValidate: true,
-              });
-              // errors[name as TenantKeys] = { type: 'server', message };
-            }}
-          ></StdTextFieldSelect>
-          <StdTextField
-            name="userLimit"
-            label={TENANT.userLimit.label}
-            disabled
-            required
-            action={action}
-          />
-          <StdTextFieldSelect
-            name="status"
-            label={TENANT.status.label}
-            options={TENANT.status.enum.value}
-            required
-            disabled
-            // defaultValue="Active"
-          ></StdTextFieldSelect>
-        </Stack>
-      </form>
+            <StdTextField
+              name="name"
+              label={TENANT.name.label}
+              helperText={TENANT.name.helpText}
+              required
+              action={action}
+            />
+            <StdTextField
+              name="code"
+              label={TENANT.code.label}
+              helperText={TENANT.name.helpText}
+              required
+              action={action}
+            />
+            <StdTextFieldSelect
+              name="plan"
+              label={TENANT.plan.label}
+              options={{
+                data: plan,
+                labels: planEnumLabels,
+              }}
+              required
+              action={action}
+              onChange={(event) => {
+                const index = plan.findIndex(
+                  (i) => i.value === event.target.value,
+                );
+                // methods.setValue('userLimit', TENANT.userLimit.enum.value[index]);
+                methods.setValue('userLimit', plan[index].userLimit, {
+                  shouldValidate: true,
+                });
+                // errors[name as TenantKeys] = { type: 'server', message };
+              }}
+            ></StdTextFieldSelect>
+            <StdTextField
+              name="userLimit"
+              label={TENANT.userLimit.label}
+              disabled
+              required
+              action={action}
+            />
+            <StdTextFieldSelect
+              name="status"
+              label={TENANT.status.label}
+              options={TENANT.status.enum.value}
+              required
+              disabled
+              // defaultValue="Active"
+            ></StdTextFieldSelect>
+          </Stack>
+        </form>
+      </Container>
     </FormProvider>
   );
 }

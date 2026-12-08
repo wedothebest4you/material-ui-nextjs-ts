@@ -112,21 +112,36 @@ export interface AppJSONSchema extends AppJSONSchemaNode {
 //   fieldErrors?: Partial<Record<T, string>>;
 // }
 
-export type ActionState<T extends string = never> =
+export type ActionState<T> =
   | { status: 'idle'; message?: string }
   | { status: 'success'; message: string }
   | {
       status: 'error';
       kind?: string;
       message: string;
-      fieldErrors?: Partial<Record<T, string>>;
+      fieldErrors?: { [P in keyof T]?: string[] | undefined };
     }
   | {
       status: 'error';
       kind?: string;
       message?: string;
-      fieldErrors: Partial<Record<T, string>>;
+      fieldErrors: { [P in keyof T]?: string[] | undefined };
     };
+// export type ActionState<T extends string = never> =
+//   | { status: 'idle'; message?: string }
+//   | { status: 'success'; message: string }
+//   | {
+//       status: 'error';
+//       kind?: string;
+//       message: string;
+//       fieldErrors?: Partial<Record<T, string>>;
+//     }
+//   | {
+//       status: 'error';
+//       kind?: string;
+//       message?: string;
+//       fieldErrors: Partial<Record<T, string>>;
+//     };
 
 export type CrudActions = 'add' | 'edit' | 'view' | 'delete';
 
@@ -154,6 +169,7 @@ export type CrudFormUIParams<T> =
 //     };
 
 import { type SortOrder } from 'mongoose';
+import { keyof } from 'zod';
 
 type SortOrderDocument<T> = Partial<Record<keyof T, SortOrder>>;
 
