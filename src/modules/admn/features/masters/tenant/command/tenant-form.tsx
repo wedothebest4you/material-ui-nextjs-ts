@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-import MastersActionspace from '../../masters-actionspace';
 import TenantFormUI from './tenant_form_ui';
 import TenantService from './service';
 import { CrudActions } from '@/src/shared';
@@ -42,9 +41,9 @@ async function Page({ params }: TenantFormPage) {
   }
 
   return (
-    <MastersActionspace>
+    <>
       {action === 'add' && addForm}
       {action !== 'add' && otherForm}
-    </MastersActionspace>
+    </>
   );
 }

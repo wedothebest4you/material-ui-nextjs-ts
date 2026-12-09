@@ -1,6 +1,7 @@
 'use client';
+import { colors } from '@mui/material';
 import { createTheme } from '@mui/material/styles';
-
+import type {} from '@mui/x-data-grid/themeAugmentation';
 /**
  * Automates safe linear scaling calculation for clamp().
  * @param minRem - The lowest readable mobile size floor.
@@ -69,6 +70,33 @@ const fluidTheme = createTheme({
         root: ({ theme }) => ({
           '&.Mui-readOnly': {
             backgroundColor: theme.palette.action.hover,
+          },
+        }),
+      },
+    },
+    MuiDataGrid: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          color: theme.palette.common.white,
+        }),
+        footerContainer: ({ theme }) => ({
+          '& .MuiTablePagination-root': {
+            color: theme.palette.common.white,
+          },
+          '& .MuiTablePaginationActions-root': {
+            '& .MuiButtonBase-root': {
+              color: theme.palette.common.white,
+            },
+          },
+        }),
+        cell: ({ theme }) => ({
+          '& .MuiButtonBase-root': {
+            color: theme.palette.common.white,
+          },
+        }),
+        columnHeader: ({ theme }) => ({
+          '& .MuiButtonBase-root': {
+            color: theme.palette.common.white,
           },
         }),
       },

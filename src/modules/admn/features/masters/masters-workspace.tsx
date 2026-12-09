@@ -20,15 +20,12 @@ export default function MastersWorkspace({
         display: 'flex',
         flexDirection: 'column',
         gap: 3,
-        ml: 2,
       }}
     >
       <Box
         sx={{
           display: 'flex',
           gap: 5,
-          mt: 1,
-          ml: 1,
         }}
       >
         <Suspense fallback={<div>Loading command buttons...</div>}>

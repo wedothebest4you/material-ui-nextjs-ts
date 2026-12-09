@@ -112,7 +112,7 @@ export interface AppJSONSchema extends AppJSONSchemaNode {
 //   fieldErrors?: Partial<Record<T, string>>;
 // }
 
-export type ActionState<T> =
+export type ActionState<T extends Record<string, any> | unknown = unknown> =
   | { status: 'idle'; message?: string }
   | { status: 'success'; message: string }
   | {

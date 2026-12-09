@@ -3,9 +3,11 @@
 import Fab from '@mui/material/Fab';
 import { useRouter } from 'next/navigation';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
+import { useFormState } from 'react-hook-form';
 
 export default function FabBackButton() {
   const router = useRouter();
+  const { isDirty } = useFormState();
   return (
     <Fab
       size="medium"
@@ -17,6 +19,7 @@ export default function FabBackButton() {
           router.push('/');
         }
       }}
+      disabled={isDirty}
     >
       <ArrowBackRoundedIcon />
     </Fab>

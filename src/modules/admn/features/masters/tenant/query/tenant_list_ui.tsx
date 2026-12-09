@@ -1,5 +1,5 @@
 'use client';
-import { Typography } from '@mui/material';
+import { Container, Stack, Typography } from '@mui/material';
 import { Box } from '@mui/material';
 import type { GridColDef, GridRowId } from '@mui/x-data-grid';
 import { DataGrid } from '@mui/x-data-grid';
@@ -40,24 +40,31 @@ export default function TenantListUI({
     },
   ];
   return (
-    <MastersWorkspace entityId={id}>
-      <Typography variant="h4">Tenant Workspace</Typography>
-      <Typography variant="caption" color="primary">
-        List cached on {data.cacheTimestamp}
-      </Typography>
-      <Box>
-        <DataGrid
-          rows={data.data}
-          columns={columns}
-          checkboxSelection
-          disableMultipleRowSelection
-          // getRowId={(row) => row.id}
-          onRowSelectionModelChange={({ ids }) =>
-            setId(ids.values().next().value)
-          }
-        />
-      </Box>
-    </MastersWorkspace>
+    <Container maxWidth="sm">
+      <MastersWorkspace entityId={id}>
+        <Stack
+          direction={'row'}
+          sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+        >
+          <Typography variant="h4">Tenant Workspace</Typography>
+          <Typography variant="caption" color="warning">
+            List cached on {data.cacheTimestamp}
+          </Typography>
+        </Stack>
+        <Box>
+          <DataGrid
+            rows={data.data}
+            columns={columns}
+            checkboxSelection
+            disableMultipleRowSelection
+            // getRowId={(row) => row.id}
+            onRowSelectionModelChange={({ ids }) =>
+              setId(ids.values().next().value)
+            }
+          />
+        </Box>
+      </MastersWorkspace>
+    </Container>
   );
 }
 //
