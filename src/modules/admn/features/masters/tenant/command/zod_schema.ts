@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { secureString, secureNumber } from '@/src/shared/client';
-import TENANT from '../schema';
+import TENANT, { planEnum, statusEnum, userLimitEnum } from '../schema';
 
 export const tenantDTO = z.object({
   // Trim and convert to uppercase immediately at the edge
@@ -11,11 +11,19 @@ export const tenantDTO = z.object({
   plan: z.enum(TENANT.plan.enum.value, TENANT.plan.enum.message),
 
   // planId: z.enum(planIdEnum, TENANT.plan.enum.message),
-  userLimit: z.union([
-    z.literal(TENANT.userLimit.enum.value[0], TENANT.userLimit.enum.message),
-    z.literal(TENANT.userLimit.enum.value[1]),
-    z.literal(TENANT.userLimit.enum.value[2]),
-  ]),
+  // userLimit: z.union([
+  //   z.literal(userLimitEnum.BASIC, 'error'),
+  //   z.literal(userLimitEnum.STANDARD, 'error'),
+  //   z.literal(userLimitEnum.UNLIMITED, 'error'),
+  // ]),
+  userLimit: z.union(
+    [
+      z.literal(TENANT.userLimit.enum.value[0]),
+      z.literal(TENANT.userLimit.enum.value[1]),
+      z.literal(TENANT.userLimit.enum.value[2]),
+    ],
+    TENANT.userLimit.enum.message,
+  ),
 
   status: z.enum(TENANT.status.enum.value, TENANT.status.enum.message),
 

@@ -24,23 +24,24 @@ export default class CommandBase extends ServiceBase {
     // console.log(`err.name ${(err as Error).name}`);
     if (err instanceof mongoose.Error.ValidationError) {
       // console.log(`instanceOf checked passed `);
-      for (const [path, issue] of Object.entries(err.errors)) {
-        // console.log(`iteration happens, path & issue ${path} ${issue}`);
+      for (const [path, validator] of Object.entries(err.errors)) {
+        // console.log(
+        //   `iteration happens, path & validator ${path} ${validator.message}`,
+        // );
         // if (
         //   issue instanceof mongoose.Error.ValidatorError ||
         //   issue instanceof mongoose.Error.CastError
         // ) {
-        fieldErrors[path as keyof T]?.push(issue.message);
+        fieldErrors[path as keyof T] = [validator.message];
         // } else {
         //   errMsg.push(`${err.name} : ${err.message}`);
         // }
       }
-      // console.log(`fieldErrors : ${JSON.stringify(fieldErrors)}`);
+      // console.log('fieldErrors', fieldErrors);
       // console.log(err);
       return {
         status: 'error',
         kind: 'Data Validation Error(s)',
-        // message: err.message,
         fieldErrors: fieldErrors,
       };
     }

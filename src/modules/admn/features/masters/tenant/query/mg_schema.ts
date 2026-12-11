@@ -33,7 +33,7 @@ export type TenantSchemaType = Exclude<
   InferSchemaType<typeof tenantSchema>,
   'userLimit'
 > & {
-  userLimit: (typeof TENANT.userLimit.enum.value)[number];
+  userLimit: (typeof TENANT.userLimit.enum.value)[keyof typeof TENANT.userLimit.enum.value];
 };
 // 5
 export type tenantKeys = keyof TenantSchemaType;

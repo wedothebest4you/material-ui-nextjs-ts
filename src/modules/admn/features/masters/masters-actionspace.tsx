@@ -18,8 +18,8 @@ export default function MastersActionspace({
   children: ReactNode;
 }) {
   return (
-    <Container maxWidth="sm">
-      <Stack spacing={2}>
+    <Container maxWidth="sm" sx={{ mt: 2, mb: 2 }}>
+      <Stack>
         <Stack direction={'row'} sx={{ justifyContent: 'space-between' }}>
           <Stack direction={'row'} spacing={5}>
             <FabBackButton />

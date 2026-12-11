@@ -1,15 +1,34 @@
 import { Label } from '@mui/icons-material';
 import { keyof } from 'zod';
 
-export const userLimitEnum = [25, 50, 'unlimited'] as const;
-export const planEnum = ['Basic', 'Standard', 'Enterprise'] as const;
-const statusEnum = ['Active', 'Disabled'] as const;
+// export const userLimitEnum = [25, 50, 'unlimited'] as const;
+export const userLimitEnum = {
+  BASIC: 25,
+  STANDARD: 50,
+  UNLIMITED: 'unlimited',
+} as const;
+export const planEnum = {
+  BASIC: 'Basic',
+  STANDARD: 'Standard',
+  ENTERPRISE: 'Enterprise',
+} as const;
+// export const planEnum = ['Basic', 'Standard', 'Enterprise'] as const;
+export const statusEnum = {
+  ACTIVE: 'Active',
+  DISABLED: 'Disabled',
+} as const;
+// const statusEnum = ['Active', 'Disabled'] as const;
 
 export const plan = [
-  { value: planEnum[0], userLimit: userLimitEnum[0] },
-  { value: planEnum[1], userLimit: userLimitEnum[1] },
-  { value: planEnum[2], userLimit: userLimitEnum[2] },
+  { value: planEnum.BASIC, userLimit: userLimitEnum.BASIC },
+  { value: planEnum.STANDARD, userLimit: userLimitEnum.STANDARD },
+  { value: planEnum.ENTERPRISE, userLimit: userLimitEnum.UNLIMITED },
 ] as const;
+// export const plan = [
+//   { value: planEnum[0], userLimit: userLimitEnum[0] },
+//   { value: planEnum[1], userLimit: userLimitEnum[1] },
+//   { value: planEnum[2], userLimit: userLimitEnum[2] },
+// ] as const;
 
 export const planEnumLabels = {
   value: {
@@ -45,24 +64,24 @@ const TENANT = {
     label: 'Plan',
     required: 'Plan is required',
     enum: {
-      value: planEnum,
-      message: `incorrect. The allowed values  are  [${planEnum.join(arrayJoinChars)}]`,
+      value: Object.values(planEnum),
+      message: `incorrect. The allowed values  are  [${Object.values(planEnum).join(arrayJoinChars)}]`,
     },
   },
   status: {
     label: 'Status',
     required: 'Status is required',
     enum: {
-      value: statusEnum,
-      message: `incorrect. The allowed values are - [${statusEnum.join(arrayJoinChars)}]`,
+      value: Object.values(statusEnum),
+      message: `incorrect. The allowed values are - [${Object.values(statusEnum).join(arrayJoinChars)}]`,
     },
   },
   userLimit: {
     label: 'Users',
     required: 'User Limit is required',
     enum: {
-      value: userLimitEnum,
-      message: `incorrect. The allowed values are - [${userLimitEnum.join(arrayJoinChars)}]`,
+      value: Object.values(userLimitEnum),
+      message: `incorrect. The allowed values are - [${Object.values(userLimitEnum).join(arrayJoinChars)}]`,
     },
   },
   _v: {

@@ -10,7 +10,7 @@ import {
   DefaultValues,
 } from 'react-hook-form';
 import { TenantDTO, TenantKeys } from './zod_schema';
-import TENANT, { plan, planEnumLabels } from '../schema';
+import TENANT, { plan, planEnumLabels, statusEnum } from '../schema';
 import StdTextField from '../controlled_std_text_field';
 import StdTextFieldSelect from '../controlled_std_text_field_select';
 import { CrudFormUIParams } from '@/src/shared';
@@ -28,7 +28,7 @@ export default function TenantFormUI({
           name: undefined,
           code: undefined,
           plan: undefined,
-          status: undefined,
+          status: statusEnum.ACTIVE,
           userLimit: undefined,
         }
       : {
@@ -36,8 +36,8 @@ export default function TenantFormUI({
           name: data.name,
           code: data.code,
           plan: data.plan,
-          status:
-            action === 'delete' ? TENANT.status.enum.value[1] : data.status,
+          status: data.status,
+          // status: action === 'delete' ? statusEnum.DISABLED : data.status,
           userLimit: data.userLimit,
         };
 
@@ -86,6 +86,7 @@ export default function TenantFormUI({
       {/* <Container maxWidth="sm"> */}
       <form
         onInput={clearSavedMessage}
+        onClick={clearSavedMessage}
         noValidate
         onSubmit={methods.handleSubmit(onSubmit)}
       >
@@ -140,7 +141,7 @@ export default function TenantFormUI({
             label={TENANT.status.label}
             options={TENANT.status.enum.value}
             required
-            disabled
+            disabled={action !== 'delete'}
             // defaultValue="Active"
           ></StdTextFieldSelect>
         </MastersActionspace>

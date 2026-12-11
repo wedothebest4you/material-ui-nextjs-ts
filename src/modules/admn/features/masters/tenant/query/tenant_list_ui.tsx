@@ -40,31 +40,25 @@ export default function TenantListUI({
     },
   ];
   return (
-    <Container maxWidth="sm">
+    <Stack>
       <MastersWorkspace entityId={id}>
-        <Stack
-          direction={'row'}
-          sx={{ justifyContent: 'space-between', alignItems: 'center' }}
-        >
-          <Typography variant="h4">Tenant Workspace</Typography>
-          <Typography variant="caption" color="warning">
-            List cached on {data.cacheTimestamp}
-          </Typography>
-        </Stack>
-        <Box>
-          <DataGrid
-            rows={data.data}
-            columns={columns}
-            checkboxSelection
-            disableMultipleRowSelection
-            // getRowId={(row) => row.id}
-            onRowSelectionModelChange={({ ids }) =>
-              setId(ids.values().next().value)
-            }
-          />
-        </Box>
+        <Typography variant="h4">Tenant Workspace</Typography>
+        <Typography variant="caption" color="warning">
+          List cached on {data.cacheTimestamp}
+        </Typography>
       </MastersWorkspace>
-    </Container>
+      <Container>
+        <DataGrid
+          rows={data.data}
+          columns={columns}
+          checkboxSelection
+          disableMultipleRowSelection
+          // getRowId={(row) => row.id}
+          onRowSelectionModelChange={({ ids }) =>
+            setId(ids.values().next().value)
+          }
+        />
+      </Container>
+    </Stack>
   );
 }
-//
