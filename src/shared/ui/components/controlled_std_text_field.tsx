@@ -1,3 +1,5 @@
+'use client';
+
 import { Controller, useFormContext } from 'react-hook-form';
 import TextField, {
   type StandardTextFieldProps,
@@ -8,6 +10,7 @@ interface Props extends StandardTextFieldProps {
   name: string;
   action?: CrudActions;
 }
+
 export default function ControlledStdTextField(props: Props) {
   const {
     name,

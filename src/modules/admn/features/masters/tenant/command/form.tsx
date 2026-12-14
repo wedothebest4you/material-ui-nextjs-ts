@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import TenantFormUI from './tenant_form_ui';
+import TenantFormUI from './form_ui';
 import TenantService from './service';
 import { CrudActions } from '@/src/shared';
 type TenantFormPage = PageProps<'/admn/tenant/[action]/[id]'>;

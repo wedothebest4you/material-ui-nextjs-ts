@@ -1,3 +1,5 @@
+'use client';
+
 import { Controller, useFormContext } from 'react-hook-form';
 import TextField, { StandardTextFieldProps } from '@mui/material/TextField';
 import MenuItem from '@mui/material/MenuItem';
@@ -18,7 +20,6 @@ interface Props extends StandardTextFieldProps {
   options: readonly string[] | Records;
   action?: CrudActions;
 }
-
 export default function ControlledStdTextFieldSelect(props: Props) {
   const {
     name,

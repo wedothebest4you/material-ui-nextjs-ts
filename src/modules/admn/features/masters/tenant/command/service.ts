@@ -51,6 +51,7 @@ export default class TenantService extends CommandBase {
       return this.mongoErrorToActionState<TenantSchemaType>(err);
     }
   }
+
   static async getTenant(id: string) {
     const doc = await Tenant.getTenant(id);
     return doc;

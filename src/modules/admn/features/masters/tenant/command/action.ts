@@ -4,11 +4,10 @@ import TenantService from './service';
 import { TenantDTO, TenantKeys } from './zod_schema';
 
 export default async function tenatReducerAction(
-  prevState: ActionState<TenantKeys>,
+  prevState: ActionState<TenantDTO>,
   tenantInput: TenantDTO | null,
-): Promise<ActionState<TenantKeys>> {
+): Promise<ActionState<TenantDTO>> {
   try {
-    console.log('action composer');
     return TenantService.createOrUpdateTenant(tenantInput);
   } catch (error) {
     return {

@@ -1,5 +1,5 @@
 import TENANT_JSONSCHEMA from './jsonschema';
-import TENANT_QUERY_VALIDATION from './query-validation';
+import TENANT_QUERY_VALIDATION from './query_validation';
 import TENANT from './schema';
 import { getDbByMongoDbClient } from '@/shared/mongodb';
 

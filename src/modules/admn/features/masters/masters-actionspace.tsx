@@ -18,44 +18,48 @@ export default function MastersActionspace({
   children: ReactNode;
 }) {
   return (
-    <Container maxWidth="sm" sx={{ mt: 2, mb: 2 }}>
-      <Stack>
-        <Stack direction={'row'} sx={{ justifyContent: 'space-between' }}>
-          <Stack direction={'row'} spacing={5}>
-            <FabBackButton />
-            <FabCancelButton />
-            <ServerActionSubmit action={action} />
-          </Stack>
-          <Stack>
-            <Typography variant="h4">{action} Tenant</Typography>
-          </Stack>
+    <Container maxWidth="sm">
+      <Stack
+        direction={'row'}
+        sx={{
+          mt: 2,
+          mb: 2,
+        }}
+      >
+        <Stack direction={'row'} spacing={5}>
+          <FabBackButton />
+          <FabCancelButton />
+          <ServerActionSubmit action={action} />
         </Stack>
+        <Stack
+          direction={'row'}
+          sx={{
+            flex: 1,
+            justifyContent: 'center',
+          }}
+        >
+          <Typography variant="h4">{action} Tenant</Typography>
+        </Stack>
+      </Stack>
 
-        {/* <Stack direction="row" spacing={5} sx={{ justifyContent: 'flex-start' }}>
-      </Stack> */}
-        {/* <Stack direction="row" sx={{ justifyContent: 'center' }}>
-        <Typography variant="h4">{action} Tenant</Typography>
-      </Stack> */}
-        {/* <Box sx={{ fle }}></Box> */}
-        <Stack spacing={1}>
-          {state.status === 'error' && state.kind && (
-            <>
-              <Typography variant="subtitle1" color="error">
-                {state.kind}
-              </Typography>
-              <Typography variant="subtitle2" color="error">
-                {state.message}
-              </Typography>
-            </>
-          )}
-          {state.status !== 'error' && state.message && (
-            <Typography variant="subtitle1" color="primary">
+      <Stack spacing={1}>
+        {state.status === 'error' && state.kind && (
+          <>
+            <Typography variant="subtitle1" color="error">
+              {state.kind}
+            </Typography>
+            <Typography variant="subtitle2" color="error">
               {state.message}
             </Typography>
-          )}
-        </Stack>
-        <Stack> {children}</Stack>
+          </>
+        )}
+        {state.status !== 'error' && state.message && (
+          <Typography variant="subtitle1" color="primary">
+            {state.message}
+          </Typography>
+        )}
       </Stack>
+      <Stack> {children}</Stack>
     </Container>
   );
 }

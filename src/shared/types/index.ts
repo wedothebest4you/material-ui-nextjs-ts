@@ -232,3 +232,8 @@ export function IsSelectOptionsRecord(val: unknown): val is Readonly<{
 
   return true;
 }
+
+export type CacheTimeStampedType<T> = {
+  data: T;
+  cacheTimestamp: string;
+};

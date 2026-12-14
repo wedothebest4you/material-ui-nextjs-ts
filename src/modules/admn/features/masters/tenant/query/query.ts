@@ -33,7 +33,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 // >;
 
 // import { byActiveTenantsCached } from './cache';
-import CacheTimeStamped from './cache_timestamp';
+import CacheTimeStamped from '@/shared/utils/cache_timestamp';
 
 export async function byActiveTenants() {
   'use cache';

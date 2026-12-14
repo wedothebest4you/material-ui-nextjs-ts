@@ -11,8 +11,7 @@ import {
 } from 'react-hook-form';
 import { TenantDTO, TenantKeys } from './zod_schema';
 import TENANT, { plan, planEnumLabels, statusEnum } from '../schema';
-import StdTextField from '../controlled_std_text_field';
-import StdTextFieldSelect from '../controlled_std_text_field_select';
+import { StdTextField, StdTextFieldSelect } from '@/shared/client';
 import { CrudFormUIParams } from '@/src/shared';
 import MastersActionspace from '../../masters-actionspace';
 
@@ -50,7 +49,10 @@ export default function TenantFormUI({
     if (state.status !== 'error' || !state.fieldErrors) return undefined;
     const errors: FieldErrors<TenantDTO> = {};
     for (const [name, message] of Object.entries(state.fieldErrors)) {
-      errors[name as TenantKeys] = { type: 'server', message };
+      errors[name as TenantKeys] = {
+        type: 'server',
+        message: message.join(','),
+      };
     }
     return errors;
   }, [state]);
