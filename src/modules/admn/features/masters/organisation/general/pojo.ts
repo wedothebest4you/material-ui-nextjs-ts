@@ -12,7 +12,7 @@ type BasePojoType = {
     | string;
 };
 
-const pojo = {
+const basePojo = {
   entity: 'Organisation',
   name: {
     label: 'Name',
@@ -58,9 +58,7 @@ type CollAndViewProps<T> = T extends {
   ? T & { collection: string; view: string }
   : T;
 
-function getAugmentedPojo<T extends { [index: string]: unknown }>(
-  pojo: T,
-): T & CollAndViewProps<T> & RequiredText<T> & MaxLengthText<T> {
+function getAugmentedPojo<T extends { [index: string]: unknown }>(pojo: T) {
   const augmentedPojo = { ...pojo };
   let moreProps: PropertyDescriptorMap = {};
   for (const [key, value] of Object.entries(pojo)) {
@@ -94,41 +92,11 @@ function getAugmentedPojo<T extends { [index: string]: unknown }>(
     }
   }
   Object.defineProperties(augmentedPojo, moreProps);
-  return augmentedPojo;
+  return augmentedPojo as CollAndViewProps<T> &
+    RequiredText<T> &
+    MaxLengthText<T>;
 }
 
-const augmentedPojo = getAugmentedPojo(pojo);
+const augmentedPojo = getAugmentedPojo(basePojo);
 
-// class AugmentedPoJo {
-//   [key: string]:
-//     | {
-//         label?: string;
-//         [index: string]: string | number | true | undefined;
-//       }
-//     | string;
-
-//   constructor(basePojo: BasePojoType) {
-//     for (const [key, val] of Object.entries(basePojo)) {
-//       if (typeof val === 'object') {
-//         const copyOfVal = { ...val };
-//         if ('required' in val && !('requiredText' in val)) {
-//           const descriptor: PropertyDescriptor &
-//             ThisType<{
-//               label: string;
-//               requiredText: string;
-//             }> = {
-//             enumerable: true,
-//             configurable: true,
-//             get() {
-//               return `${this.label} is required`;
-//             },
-//           };
-//           Object.defineProperty(copyOfVal, 'requiredText', descriptor);
-//           this[key] = copyOfVal;
-//         }
-//       } else {
-//         this[key] = val;
-//       }
-//     }
-//   }
-// }
+export { augmentedPojo as pojo };

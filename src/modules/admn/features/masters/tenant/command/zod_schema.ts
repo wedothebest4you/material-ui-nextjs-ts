@@ -6,7 +6,7 @@ export const tenantDTO = z.object({
   // Trim and convert to uppercase immediately at the edge
   name: secureString().max(TENANT.name.length, TENANT.name.maxLength),
 
-  code: secureString().max(15, TENANT.code.maxLength),
+  code: secureString().max(TENANT.code.length, TENANT.code.maxLength),
 
   plan: z.enum(TENANT.plan.enum.value, TENANT.plan.enum.message),
 
