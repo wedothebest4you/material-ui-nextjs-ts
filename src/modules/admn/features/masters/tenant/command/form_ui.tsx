@@ -47,9 +47,9 @@ export default function TenantFormUI({
 
   const serverErrors = useMemo(() => {
     if (state.status !== 'error' || !state.fieldErrors) return undefined;
-    const errors: FieldErrors<TenantDTO> = {};
+    const errors: FieldErrors = {};
     for (const [name, message] of Object.entries(state.fieldErrors)) {
-      errors[name as TenantKeys] = {
+      errors[name] = {
         type: 'server',
         message: message.join(','),
       };

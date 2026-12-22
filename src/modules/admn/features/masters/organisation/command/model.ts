@@ -1,6 +1,6 @@
 import { MakeModel } from '@/src/shared';
 import schema, { type Type } from './mschema';
-import classOrg, { type ClassType } from './class';
+import classOrg, { type ClassType } from './domain';
 import { loadClassCustom } from '@/src/shared';
 import mongoose from 'mongoose';
 import { pojo } from '../general/pojo';
