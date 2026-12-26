@@ -9,7 +9,8 @@ import {
   FieldErrors,
   DefaultValues,
 } from 'react-hook-form';
-import { TenantDTO, TenantKeys } from './zod_schema';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { TenantDTO, TenantKeys, tenantDTO } from './zod_schema';
 import TENANT, { plan, planEnumLabels, statusEnum } from '../schema';
 import { StdTextField, StdTextFieldSelect } from '@/shared/client';
 import { CrudFormUIParams } from '@/src/shared';
@@ -46,20 +47,21 @@ export default function TenantFormUI({
   );
 
   const serverErrors = useMemo(() => {
-    if (state.status !== 'error' || !state.fieldErrors) return undefined;
-    const errors: FieldErrors = {};
-    for (const [name, message] of Object.entries(state.fieldErrors)) {
-      errors[name] = {
-        type: 'server',
-        message: message.join(','),
-      };
+    if (state.status == 'error' && state.fieldErrors) {
+      const errors: FieldErrors = {};
+      for (const [name, message] of Object.entries(state.fieldErrors)) {
+        errors[name] = {
+          type: 'server',
+          message: message.join(','),
+        };
+      }
+      return errors;
     }
-    return errors;
   }, [state]);
 
   const methods = useForm<TenantDTO>({
     defaultValues: formDefaults,
-    // resolver: zodResolver(tenantDTO),
+    resolver: zodResolver(tenantDTO),
     mode: 'onBlur',
     shouldFocusError: true,
     errors: serverErrors,
