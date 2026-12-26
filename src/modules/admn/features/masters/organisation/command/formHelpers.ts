@@ -6,6 +6,7 @@ import {
   UseFormReset,
   type SubmitHandler,
 } from 'react-hook-form';
+import { CrudActions } from '@/src/shared';
 
 export function createFormHelpers<T extends { [key: string]: any }>() {
   const useServerErrors = (state: ActionState<T>) => {
@@ -50,10 +51,26 @@ export function createFormHelpers<T extends { [key: string]: any }>() {
       });
     }
   };
+
+  const getDefaults = (
+    action: CrudActions,
+    dto: { [key: string]: any },
+    payload: T | undefined,
+  ) => {
+    const defaults = {
+      ...(action === 'add'
+        ? Object.fromEntries(Object.keys(dto).map((key) => [key, undefined]))
+        : {}),
+      ...payload,
+    };
+    return defaults;
+  };
+
   return {
     useServerErrors,
     useResetForm,
     clearSavedMessage,
     onSubmit,
+    getDefaults,
   };
 }
